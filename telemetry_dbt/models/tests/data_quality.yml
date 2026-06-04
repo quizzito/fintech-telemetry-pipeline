@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_raw_events
+    columns:
+      - name: session_id
+        tests:
+          - not_null
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'app_open','screen_view','field_focus',
+                'username_progress','username_blur',
+                'password_progress','password_blur',
+                'submit_attempt','submit_success','submit_failure',
+                'amount_entered','funding_method_selected',
+                'funding_submitted','funding_success','funding_failure',
+                'logout'
+              ]
+      - name: platform
+        tests:
+          - accepted_values:
+              values: ['ios','android','web']
+
+  - name: stg_sessions
+    columns:
+      - name: session_id
+        tests:
+          - not_null
+          - unique
